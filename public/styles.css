@@ -1,0 +1,210 @@
+/* ---------- Theme colours (light by default, dark via the OS setting) ---------- */
+:root {
+  --bg: #f7f7fb;
+  --surface: #ffffff;
+  --text: #1c1c28;
+  --muted: #5d5d72;
+  --border: #e3e3ec;
+  --primary: #5b4cdb;
+  --primary-text: #ffffff;
+  --accent-bg: #ecebfd;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121218;
+    --surface: #1c1c26;
+    --text: #ececf3;
+    --muted: #a3a3b8;
+    --border: #2d2d3b;
+    --primary: #8b7ff0;
+    --primary-text: #121218;
+    --accent-bg: #26243f;
+  }
+}
+
+/* ---------- Base ---------- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--text);
+  text-decoration: none;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  padding: 48px 0 32px;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 2rem;
+  margin: 0 0 12px;
+}
+
+.hero .lead {
+  color: var(--muted);
+  font-size: 1.1rem;
+  margin: 0 auto 24px;
+  max-width: 560px;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 320px;
+  margin: 0 auto;
+}
+
+.btn {
+  display: block;
+  padding: 14px 20px;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  border: 2px solid var(--primary);
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: var(--primary-text);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--primary);
+}
+
+/* ---------- Sample status card ---------- */
+.status-card {
+  max-width: 360px;
+  margin: 32px auto 0;
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  text-align: left;
+}
+
+.status-card .label {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin: 0;
+}
+
+.status-card .token {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin: 4px 0 8px;
+}
+
+.status-card .wait {
+  background: var(--accent-bg);
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin: 0;
+}
+
+/* ---------- Sections ---------- */
+section {
+  padding: 32px 0;
+}
+
+section h2 {
+  text-align: center;
+  margin: 0 0 24px;
+}
+
+.grid {
+  display: grid;
+  gap: 16px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.card h3 {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+}
+
+.card p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.step-number {
+  display: inline-block;
+  width: 28px;
+  height: 28px;
+  line-height: 28px;
+  border-radius: 50%;
+  background: var(--accent-bg);
+  color: var(--primary);
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  padding: 24px 0;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* ---------- Bigger screens (mobile-first: these only apply from 700px up) ---------- */
+@media (min-width: 700px) {
+  .hero h1 {
+    font-size: 2.75rem;
+  }
+
+  .actions {
+    flex-direction: row;
+    justify-content: center;
+    max-width: none;
+  }
+
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
